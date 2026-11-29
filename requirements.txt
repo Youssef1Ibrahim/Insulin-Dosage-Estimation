@@ -1,0 +1,7 @@
+# TODO: pin versions once the environment is fixed (python -m pip freeze)
+pandas
+numpy
+scikit-learn
+matplotlib
+seaborn
+jupyter
