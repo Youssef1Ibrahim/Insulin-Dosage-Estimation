@@ -43,6 +43,37 @@ Each row is one event, not a fixed time grid. Columns:
 `manuscript/AZT1D_manuscript.pdf` is the paper describing the dataset.
 `AZT1D_original_README.txt` is the README that ships inside the published archive.
 
+## What the notebooks build
+
+These three files are made by the notebooks, they are not part of the published
+dataset.
+
+| File | Made by | Rows | Columns |
+|---|---|---|---|
+| `cleaned.csv` | `notebooks/cleaning.ipynb` | 300,923 | 10 |
+| `train.csv` | `notebooks/features.ipynb` | 8,331 | 15 |
+| `test.csv` | `notebooks/features.ipynb` | 2,186 | 15 |
+
+`cleaned.csv` is the 25 subject files stacked into one table and cleaned. The
+columns are `patient_id`, `EventDateTime`, `glucose`, `Basal`,
+`CorrectionDelivered`, `TotalBolusInsulinDelivered`, `FoodDelivered`,
+`CarbSize`, `DeviceMode` and `BolusType`. The two glucose columns of the raw
+files are now one `glucose` column.
+
+`train.csv` and `test.csv` keep only the rows where a bolus was delivered,
+because that is the dose we predict. The columns are `patient_id`, 13 features
+and then `dose`, which holds the same numbers as `TotalBolusInsulinDelivered`.
+The split is by patient with seed 42: 20 patients in train and 5 in test
+(1, 9, 12, 17, 24), so no patient is in both files.
+
+`patient_id` is in both files only so the models can group the training rows by
+patient (GroupKFold). It is not a feature, so drop it before training.
+
+`Basal` is empty in some rows on purpose. It is filled forward inside each
+patient for up to 24 hours, and where that is not possible it stays empty and
+`basal_known` is 0. The models fill it with the median of the training rows
+inside a Pipeline, so nothing from the test set is used.
+
 ## What is not here
 
 The published archive also contains a `Visual Statistics/` folder: 1,148 PNG and
