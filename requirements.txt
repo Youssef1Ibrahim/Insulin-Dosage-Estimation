@@ -1,7 +1,6 @@
-# TODO: pin versions once the environment is fixed (python -m pip freeze)
-pandas
-numpy
-scikit-learn
-matplotlib
-seaborn
-jupyter
+# versions from the Colab runtime the notebooks were run in (Python 3.13)
+pandas==2.2.3
+numpy==2.4.6
+scikit-learn==1.6.1
+matplotlib==3.10.0
+seaborn==0.13.2
