@@ -1,9 +1,0 @@
-{
-  "model": "Random Forest",
-  "notebook": "random_forest.ipynb",
-  "model_file": "models/best_model.joblib",
-  "mse": 17.739130990544478,
-  "rmse": 4.211784774955206,
-  "r2": 0.2450084434148696,
-  "mae": 2.27709450080504
-}
